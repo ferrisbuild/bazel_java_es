@@ -1,0 +1,1 @@
+# Paquete raíz: hace que maven_install.json se pueda nombrar como //:maven_install.json.

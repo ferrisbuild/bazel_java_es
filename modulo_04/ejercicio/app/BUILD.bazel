@@ -1,0 +1,12 @@
+load("@rules_java//java:defs.bzl", "java_binary")
+
+java_binary(
+    name = "app",
+    srcs = glob(["src/main/java/**/*.java"]),
+    main_class = "com.ejemplo.app.Main",
+    deps = [
+        "//core",
+        "//texto",
+        "@maven//:com_google_guava_guava",
+    ],
+)

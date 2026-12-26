@@ -1,0 +1,36 @@
+load("@contrib_rules_jvm//java:defs.bzl", "java_junit5_test")
+load("@rules_java//java:defs.bzl", "java_library", "java_plugin")
+
+java_plugin(
+    name = "lombok",
+    processor_class = "lombok.launch.AnnotationProcessorHider$AnnotationProcessor",
+    deps = ["@maven//:org_projectlombok_lombok"],
+)
+
+java_library(
+    name = "core",
+    srcs = glob(["src/main/java/**/*.java"]),
+    plugins = [":lombok"],
+    resources = glob(["src/main/resources/**"]),
+    visibility = ["//visibility:public"],
+    deps = [
+        "//texto",
+        "@maven//:org_projectlombok_lombok",
+    ],
+)
+
+java_junit5_test(
+    name = "SaludadorTest",
+    size = "small",
+    srcs = ["src/test/java/com/ejemplo/core/SaludadorTest.java"],
+    test_class = "com.ejemplo.core.SaludadorTest",
+    runtime_deps = [
+        "@maven//:org_junit_jupiter_junit_jupiter_engine",
+        "@maven//:org_junit_platform_junit_platform_launcher",
+        "@maven//:org_junit_platform_junit_platform_reporting",
+    ],
+    deps = [
+        ":core",
+        "@maven//:org_junit_jupiter_junit_jupiter_api",
+    ],
+)

@@ -1,0 +1,3 @@
+module(name = "bazel_con_java")
+
+bazel_dep(name = "rules_java", version = "10.0.0")

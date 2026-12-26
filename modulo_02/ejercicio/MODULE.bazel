@@ -1,0 +1,15 @@
+module(name = "bazel_con_java")
+
+bazel_dep(name = "rules_java", version = "10.0.0")
+bazel_dep(name = "rules_jvm_external", version = "7.3")
+
+maven = use_extension("@rules_jvm_external//:extensions.bzl", "maven")
+maven.install(
+    artifacts = [
+        "com.google.guava:guava:33.4.0-jre",
+        "org.apache.commons:commons-lang3:3.17.0",
+    ],
+    known_contributing_modules = ["protobuf"],
+    lock_file = "//:maven_install.json",
+)
+use_repo(maven, "maven")
